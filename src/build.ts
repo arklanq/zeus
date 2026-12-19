@@ -1,8 +1,8 @@
 import {
   chmod,
   mkdir,
-  readFile,
   readdir,
+  readFile,
   rm,
   stat,
   writeFile,
@@ -155,7 +155,7 @@ async function check(outputs: Map<string, string>): Promise<void> {
       .sort();
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
-      throw new Error("dist is missing; run `bun run build`.");
+      throw new Error("dist is missing; run `bun run build`.", { cause: error });
     }
 
     throw error;

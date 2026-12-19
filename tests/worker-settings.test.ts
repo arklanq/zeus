@@ -1,16 +1,15 @@
 import { describe, expect, test } from "bun:test";
-
 import type { WorkerModelCatalog } from "../src/model-catalog.ts";
 import {
   chooseWorkerSettings,
   loadWorkerCatalog,
+  type Prompter,
   renderDashboardSection,
   renderInstalledSkill,
   resolveWorkerSettings,
+  type SelectOption,
   settingsFromCatalog,
   WORKER_SETTINGS_TOKEN,
-  type Prompter,
-  type SelectOption,
 } from "../src/worker-settings.ts";
 
 const catalog: WorkerModelCatalog = {

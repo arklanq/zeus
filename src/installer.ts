@@ -1,21 +1,9 @@
-import {
-  applyEdits,
-  createScanner,
-  findNodeAtLocation,
-  modify,
-  parse,
-  parseTree,
-  printParseErrorCode,
-  type FormattingOptions,
-  type Node,
-  type ParseError,
-} from "jsonc-parser";
 import { createHash } from "node:crypto";
 import {
   chmod,
   lstat,
-  readdir,
   mkdir,
+  readdir,
   readFile,
   realpath,
   rename,
@@ -25,19 +13,30 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve } from "node:path";
-
+import {
+  applyEdits,
+  createScanner,
+  findNodeAtLocation,
+  type FormattingOptions,
+  modify,
+  type Node,
+  parse,
+  type ParseError,
+  parseTree,
+  printParseErrorCode,
+} from "jsonc-parser";
+import { redactSecrets, renderDiff } from "./diff.ts";
 import {
   describeWorkerSettings,
   readZeusConfig,
   renderDashboardSection,
   renderInstalledSkill,
   serializeZeusConfig,
-  zeusConfigPath,
   type WorkerSettings,
   type WorkerSettingsByAgent,
   type ZeusConfig,
+  zeusConfigPath,
 } from "./worker-settings.ts";
-import { redactSecrets, renderDiff } from "./diff.ts";
 
 export type AgentName = "claude" | "codex";
 
@@ -501,7 +500,7 @@ function parseToml(text: string, path: string): JsonObject {
     return parsed;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Cannot safely edit ${path}: invalid TOML (${message}).`);
+    throw new Error(`Cannot safely edit ${path}: invalid TOML (${message}).`, { cause: error });
   }
 }
 
@@ -1460,7 +1459,6 @@ async function prepareUninstall(
   }
   const hooksConfig = await readOptional(paths.hooksConfigPath);
   const operations: Operation[] = [];
-  let updatedHooksText = hooksConfig.content;
   const codexStateMoves = hooksConfig.exists
     ? await codexHookStateKeyMoves(hooksConfig.content, paths)
     : [];
@@ -1469,7 +1467,7 @@ async function prepareUninstall(
     : [];
 
   if (hooksConfig.exists) {
-    updatedHooksText = uninstallHookEntry(hooksConfig.content, paths);
+    const updatedHooksText = uninstallHookEntry(hooksConfig.content, paths);
     const root = parseJsonObject(updatedHooksText, paths.hooksConfigPath);
     if (
       Object.keys(root).length === 0 &&

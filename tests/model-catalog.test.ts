@@ -2,16 +2,15 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-
+import bundledCatalogs from "../src/model-catalog.bundled.json";
 import {
   CodexModelCatalogProvider,
+  type CodexRuntimeEnvironment,
   findCodexRuntime,
   parseClaudeCatalog,
   parseCodexModelList,
   validateBundledCatalogs,
-  type CodexRuntimeEnvironment,
 } from "../src/model-catalog.ts";
-import bundledCatalogs from "../src/model-catalog.bundled.json";
 
 const temporaryDirectories: string[] = [];
 

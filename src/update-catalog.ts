@@ -1,14 +1,13 @@
 import { writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-
 import {
+  type BundledCatalogs,
   ClaudeModelCatalogProvider,
   CodexModelCatalogProvider,
   defaultCodexRuntimeEnvironment,
   findCodexRuntime,
   validateBundledCatalogs,
-  type BundledCatalogs,
 } from "./model-catalog.ts";
 
 const outputPath = join(dirname(fileURLToPath(import.meta.url)), "model-catalog.bundled.json");

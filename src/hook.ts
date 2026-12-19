@@ -1,5 +1,4 @@
 import { readFile } from "node:fs/promises";
-
 import type { AgentName } from "./installer.ts";
 
 type HookInput = {

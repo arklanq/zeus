@@ -1,5 +1,4 @@
 import { describe, expect, test } from "bun:test";
-
 import { redactSecrets, renderDiff } from "../src/diff.ts";
 
 describe("renderDiff", () => {
