@@ -1,5 +1,4 @@
 import { describe, expect, test } from "bun:test";
-
 import { describeDetection, detectAgents, type Probe } from "../src/detect.ts";
 
 function probe(overrides: Partial<Probe>): Probe {

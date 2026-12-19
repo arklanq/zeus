@@ -1,6 +1,5 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-
 import type { AgentName } from "./installer.ts";
 
 export type WorkerModel = {
@@ -213,12 +212,12 @@ async function* jsonLines(stream: ReadableStream<Uint8Array>): AsyncGenerator<un
 }
 
 export class CodexModelCatalogProvider implements WorkerModelCatalogProvider {
-  constructor(
+  public constructor(
     private readonly runtimePath: string,
     private readonly timeoutMs = 20_000,
   ) {}
 
-  async getCatalog(): Promise<WorkerModelCatalog> {
+  public async getCatalog(): Promise<WorkerModelCatalog> {
     const child = Bun.spawn([this.runtimePath, "app-server"], {
       stdin: "pipe",
       stdout: "pipe",
@@ -391,11 +390,11 @@ export function parseClaudeCatalog(overviewMarkdown: string, effortMarkdown: str
 }
 
 export class ClaudeModelCatalogProvider implements WorkerModelCatalogProvider {
-  constructor(
+  public constructor(
     private readonly fetchText: (url: string) => Promise<string> = fetchMarkdown,
   ) {}
 
-  async getCatalog(): Promise<WorkerModelCatalog> {
+  public async getCatalog(): Promise<WorkerModelCatalog> {
     const [overview, effort] = await Promise.all([
       this.fetchText(CLAUDE_MODELS_URL),
       this.fetchText(CLAUDE_EFFORT_URL),

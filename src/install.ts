@@ -1,6 +1,5 @@
 import { existsSync } from "node:fs";
 import { basename, delimiter, dirname, join, resolve } from "node:path";
-
 import {
   cancel,
   confirm,
@@ -13,18 +12,17 @@ import {
   select,
   spinner,
 } from "@clack/prompts";
-
 import { AGENT_NAMES, describeDetection, detectAgents } from "./detect.ts";
 import { runHook } from "./hook.ts";
 import {
+  type AgentName,
   applyInstallerPlan,
   describeOperation,
   foreignDashboards,
   installations,
   installedAgents,
-  planInstaller,
-  type AgentName,
   type InstallerPlan,
+  planInstaller,
 } from "./installer.ts";
 import {
   ClaudeModelCatalogProvider,
@@ -32,15 +30,15 @@ import {
   defaultCodexRuntimeEnvironment,
   findCodexRuntime,
 } from "./model-catalog.ts";
+import { DEVELOPMENT_VERSION, ZEUS_VERSION } from "./version.ts";
 import {
+  type CatalogSource,
   describeWorkerSettings,
+  type Prompter,
   readZeusConfig,
   resolveWorkerSettings,
   zeusConfigPath,
-  type CatalogSource,
-  type Prompter,
 } from "./worker-settings.ts";
-import { DEVELOPMENT_VERSION, ZEUS_VERSION } from "./version.ts";
 
 const usage = `Usage: zeus <command> [options]
 

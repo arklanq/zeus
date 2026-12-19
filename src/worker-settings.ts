@@ -1,13 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-
 import type { AgentName } from "./installer.ts";
+import bundledCatalogsJson from "./model-catalog.bundled.json";
 import {
   validateBundledCatalogs,
   type WorkerModelCatalog,
   type WorkerModelCatalogProvider,
 } from "./model-catalog.ts";
-import bundledCatalogsJson from "./model-catalog.bundled.json";
 
 export type WorkerSettings = {
   model: string;

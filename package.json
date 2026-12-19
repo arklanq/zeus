@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "bun": ">=1.4.5"
+    "bun": ">=1.5.0"
   },
   "scripts": {
     "build": "bun run src/build.ts",
@@ -11,19 +11,23 @@
     "build:binary": "bun run build && bun run src/build-release.ts --host",
     "release:build": "bun run build && bun run src/build-release.ts",
     "test": "bun test ./tests",
-    "test:dashboard": "node --test skills/dashboard/tests/runtime.test.mjs",
-    "typecheck": "tsc --noEmit",
-    "check": "bun run typecheck && bun run build:check && bun run test && bun run test:dashboard && bash -n install.sh",
+    "test:dashboard": "bun test skills/dashboard/tests/runtime.test.mjs",
+    "typecheck": "bun check",
+    "check": "bun run typecheck && bun run lint:check && bun run build:check && bun run test && bun run test:dashboard && bash -n install.sh",
     "catalog:update": "bun run src/update-catalog.ts",
     "zeus:install": "bun run build:binary && ./release/zeus install",
-    "zeus:uninstall": "${ZEUS_BIN_DIR:-$HOME/.local/bin}/zeus uninstall"
+    "zeus:uninstall": "${ZEUS_BIN_DIR:-$HOME/.local/bin}/zeus uninstall",
+    "lint": "bun lint --no-script --report-unused-disable-directives-severity=warn --fix \"{src,tests}/**/*.ts\"",
+    "lint:check": "bun lint --no-script --report-unused-disable-directives-severity=warn \"{src,tests}/**/*.ts\""
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
-    "typescript": "^7.0.2"
+    "@types/bun": "^1.5.0",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "@clack/prompts": "1.8.1",
     "jsonc-parser": "3.3.1"
-  }
+  },
+  "packageManager": "bun@1.5.0"
 }
